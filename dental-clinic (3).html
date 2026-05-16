@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" id="html-root">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Dr. Alaa Said Abosalem Dental Clinic</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#C9A96E;--gold-light:#E8D5B0;--gold-dark:#8B6914;--cream:#FAF7F2;--cream-dark:#F0EBE0;--navy:#0D1B2A;--navy-mid:#1A2E42;--navy-light:#2A4560;--muted:#8A9AB0;--white:#fff;--border:rgba(201,169,110,0.25);}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--navy);overflow-x:hidden;}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;}
+[dir=rtl] *{font-family:'Cairo',sans-serif!important;}
+[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3,[dir=rtl] h4{font-family:'Cairo',sans-serif!important;}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(13,27,42,.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;height:72px;gap:1rem;}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--gold);white-space:nowrap;}
+[dir=rtl] .nav-logo{font-size:1.15rem;}
+.nav-logo span{color:var(--white);font-weight:300;}
+.nav-links{display:flex;gap:1.8rem;align-items:center;}
+.nav-links a{color:rgba(255,255,255,.75);text-decoration:none;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;transition:color .2s;cursor:pointer;}
+[dir=rtl] .nav-links a{letter-spacing:0;text-transform:none;}
+.nav-links a:hover{color:var(--gold);}
+.nav-btn{background:var(--gold);color:var(--navy);border:none;padding:.55rem 1.3rem;border-radius:2px;font-size:.83rem;font-weight:600;cursor:pointer;transition:.2s;white-space:nowrap;}
+.nav-btn:hover{background:var(--gold-light);}
+.lang-btn{background:transparent;border:1px solid var(--border);color:rgba(255,255,255,.75);padding:.4rem .9rem;border-radius:2px;font-size:.8rem;cursor:pointer;transition:.2s;white-space:nowrap;}
+.lang-btn:hover{border-color:var(--gold);color:var(--gold);}
+.page{display:none;}.page.active{display:block;}
+
+/* HERO */
+.hero{min-height:100vh;background:var(--navy);display:flex;align-items:center;position:relative;overflow:hidden;padding:72px 0 0;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 70% 50%,rgba(201,169,110,.08) 0%,transparent 70%);}
+.hero-grid{position:absolute;inset:0;opacity:.04;background-image:linear-gradient(rgba(201,169,110,1) 1px,transparent 1px),linear-gradient(90deg,rgba(201,169,110,1) 1px,transparent 1px);background-size:60px 60px;}
+.hero-content{position:relative;z-index:2;padding:0 4rem;max-width:660px;animation:fadeInUp .8s ease forwards;}
+[dir=rtl] .hero-content{padding:0 4rem 0 0;text-align:right;}
+.hero-eyebrow{font-size:.73rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;display:flex;align-items:center;gap:1rem;}
+[dir=rtl] .hero-eyebrow{flex-direction:row-reverse;letter-spacing:0;text-transform:none;}
+.hero-eyebrow::before{content:'';display:block;width:40px;height:1px;background:var(--gold);}
+.hero h1{font-size:3.8rem;color:var(--white);line-height:1.15;font-weight:300;margin-bottom:1.5rem;}
+[dir=rtl] .hero h1{font-size:2.8rem;line-height:1.4;}
+.hero h1 em{color:var(--gold);font-style:italic;}
+[dir=rtl] .hero h1 em{font-style:normal;}
+.hero p{color:rgba(255,255,255,.6);font-size:1rem;line-height:1.8;max-width:480px;margin-bottom:2.5rem;}
+.hero-btns{display:flex;gap:1rem;}
+[dir=rtl] .hero-btns{flex-direction:row-reverse;}
+.btn-primary{background:var(--gold);color:var(--navy);border:none;padding:.85rem 2rem;font-size:.88rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:.2s;}
+[dir=rtl] .btn-primary{letter-spacing:0;text-transform:none;}
+.btn-primary:hover{background:var(--gold-light);transform:translateY(-1px);}
+.btn-outline{background:transparent;color:var(--white);border:1px solid rgba(255,255,255,.3);padding:.85rem 2rem;font-size:.88rem;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:.2s;}
+[dir=rtl] .btn-outline{letter-spacing:0;text-transform:none;}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);}
+.hero-image{position:absolute;right:0;top:72px;bottom:0;width:45%;background:linear-gradient(135deg,var(--navy-mid),var(--navy-light));display:flex;align-items:center;justify-content:center;overflow:hidden;}
+[dir=rtl] .hero-image{right:auto;left:0;}
+.hero-tooth-art{font-size:16rem;opacity:.06;user-select:none;}
+.hero-stat-bar{position:absolute;bottom:0;left:0;right:0;background:rgba(201,169,110,.1);border-top:1px solid var(--border);display:flex;z-index:3;}
+.hero-stat{flex:1;padding:1.4rem 1.8rem;border-right:1px solid var(--border);}
+[dir=rtl] .hero-stat{border-right:none;border-left:1px solid var(--border);text-align:right;}
+.hero-stat:last-child{border:none;}
+.hero-stat-num{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--gold);line-height:1;}
+.hero-stat-label{font-size:.73rem;color:var(--muted);margin-top:4px;}
+
+/* SERVICES */
+.section{padding:5rem 4rem;}
+.section-eyebrow{font-size:.73rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;}
+[dir=rtl] .section-eyebrow{letter-spacing:0;text-transform:none;}
+.section-title{font-size:2.6rem;color:var(--navy);font-weight:300;margin-bottom:1rem;}
+[dir=rtl] .section-title{font-size:2rem;}
+.section-title em{font-style:italic;color:var(--gold-dark);}
+[dir=rtl] .section-title em{font-style:normal;}
+.section-sub{color:var(--muted);font-size:.93rem;line-height:1.7;max-width:500px;}
+.services-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1.5px;margin-top:3.5rem;background:var(--border);border:1.5px solid var(--border);}
+.service-card{background:var(--white);padding:2rem 1.6rem;transition:.3s;position:relative;overflow:hidden;}
+.service-card::before{content:'';position:absolute;bottom:0;left:0;right:100%;height:2px;background:var(--gold);transition:right .4s ease;}
+.service-card:hover::before{right:0;}
+.service-card:hover{background:var(--cream);}
+.service-icon{font-size:1.8rem;margin-bottom:1rem;}
+.service-card h3{font-size:1.15rem;margin-bottom:.6rem;font-weight:400;}
+.service-card p{font-size:.82rem;color:var(--muted);line-height:1.7;}
+
+/* INFO STRIP */
+.info-strip{background:var(--navy);padding:2.5rem 4rem;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;}
+.info-item{display:flex;align-items:flex-start;gap:1.1rem;}
+[dir=rtl] .info-item{flex-direction:row-reverse;text-align:right;}
+.info-icon{width:42px;height:42px;border-radius:50%;background:rgba(201,169,110,.1);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
+.info-text h4{color:var(--white);font-weight:500;font-size:.93rem;margin-bottom:.3rem;}
+.info-text p{color:var(--muted);font-size:.83rem;line-height:1.6;}
+.info-text a{color:var(--gold);text-decoration:none;}
+.footer{background:var(--navy);padding:2.5rem 4rem;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);}
+[dir=rtl] .footer{flex-direction:row-reverse;}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--gold);}
+.footer p{color:var(--muted);font-size:.78rem;}
+
+/* BOOKING */
+#page-booking{padding-top:72px;min-height:100vh;background:var(--cream);}
+.booking-wrapper{max-width:700px;margin:0 auto;padding:3.5rem 2rem;}
+.booking-header{text-align:center;margin-bottom:2.5rem;}
+.booking-header h2{font-size:2.8rem;font-weight:300;}
+[dir=rtl] .booking-header h2{font-size:2.2rem;}
+.booking-card{background:var(--white);border:1px solid var(--border);border-radius:4px;padding:2.2rem;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-bottom:1.2rem;}
+.form-group{display:flex;flex-direction:column;gap:.4rem;}
+.form-group.full{grid-column:span 2;}
+.form-group label{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);font-weight:500;}
+[dir=rtl] .form-group label{letter-spacing:0;text-transform:none;text-align:right;}
+.form-group input,.form-group select,.form-group textarea{border:1px solid rgba(0,0,0,.12);padding:.72rem 1rem;font-size:.93rem;font-family:'DM Sans',sans-serif;border-radius:2px;background:var(--cream);color:var(--navy);outline:none;transition:border-color .2s;}
+[dir=rtl] .form-group input,[dir=rtl] .form-group select,[dir=rtl] .form-group textarea{text-align:right;}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--gold);background:var(--white);}
+.form-group textarea{resize:vertical;min-height:75px;}
+.submit-btn{width:100%;background:var(--navy);color:var(--white);border:none;padding:.95rem;font-size:.88rem;letter-spacing:.1em;text-transform:uppercase;font-weight:500;cursor:pointer;border-radius:2px;transition:.2s;margin-top:1rem;}
+[dir=rtl] .submit-btn{letter-spacing:0;text-transform:none;}
+.submit-btn:hover{background:var(--navy-light);}
+.success-msg{display:none;text-align:center;padding:2rem;}
+.success-msg .check{font-size:3rem;}
+.success-msg h3{margin:1rem 0 .5rem;font-size:1.8rem;}
+.success-msg p{color:var(--muted);}
+.slot-btn{padding:.5rem .4rem;border-radius:3px;font-size:.8rem;cursor:pointer;transition:.15s;text-align:center;font-weight:500;border:1.5px solid;}
+.slot-available{background:var(--cream);border-color:rgba(0,0,0,.15);color:var(--navy);}
+.slot-available:hover{border-color:var(--gold);background:var(--gold-light);}
+.slot-selected{background:var(--navy);border-color:var(--navy);color:var(--white);}
+.slot-taken{background:#f5f5f5;border-color:#ddd;color:#bbb;cursor:not-allowed;text-decoration:line-through;}
+
+/* ADMIN */
+#page-admin{padding-top:72px;min-height:100vh;background:var(--navy);}
+.admin-login{max-width:400px;margin:0 auto;padding:6rem 2rem;}
+.admin-login h2{font-size:2.3rem;color:var(--white);font-weight:300;margin-bottom:.5rem;}
+.admin-login p{color:var(--muted);margin-bottom:1.8rem;font-size:.88rem;}
+.admin-login .form-group label{color:var(--gold-light);}
+.admin-login .form-group input{background:rgba(255,255,255,.05);border-color:var(--border);color:var(--white);}
+.admin-login .form-group input:focus{border-color:var(--gold);}
+.admin-dashboard{display:none;}
+.admin-sidebar{position:fixed;left:0;top:72px;bottom:0;width:230px;background:var(--navy-mid);border-right:1px solid var(--border);padding:1.2rem 0;z-index:100;overflow-y:auto;}
+[dir=rtl] .admin-sidebar{left:auto;right:0;border-right:none;border-left:1px solid var(--border);}
+.sidebar-item{padding:.85rem 1.4rem;font-size:.85rem;color:rgba(255,255,255,.6);cursor:pointer;transition:.2s;display:flex;align-items:center;gap:.8rem;}
+[dir=rtl] .sidebar-item{flex-direction:row-reverse;text-align:right;}
+.sidebar-item:hover,.sidebar-item.active{color:var(--white);background:rgba(201,169,110,.1);border-left:2px solid var(--gold);}
+[dir=rtl] .sidebar-item:hover,[dir=rtl] .sidebar-item.active{border-left:none;border-right:2px solid var(--gold);}
+.admin-main{margin-left:230px;padding:1.8rem;}
+[dir=rtl] .admin-main{margin-left:0;margin-right:230px;}
+.admin-panel{display:none;}.admin-panel.active{display:block;}
+.panel-title{font-size:1.9rem;color:var(--white);margin-bottom:.4rem;font-weight:300;}
+.panel-sub{color:var(--muted);font-size:.85rem;margin-bottom:1.8rem;}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.8rem;}
+.stat-card{background:var(--navy-mid);border:1px solid var(--border);border-radius:4px;padding:1.4rem;}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:2.3rem;color:var(--gold);}
+.stat-label{font-size:.78rem;color:var(--muted);margin-top:.2rem;}
+.table-container{background:var(--navy-mid);border:1px solid var(--border);border-radius:4px;overflow:hidden;margin-bottom:1.5rem;}
+.table-header{padding:1.1rem 1.4rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.6rem;}
+.table-header h3{color:var(--white);font-size:.95rem;font-weight:500;}
+table{width:100%;border-collapse:collapse;}
+thead tr{background:rgba(201,169,110,.08);}
+th{text-align:left;padding:.85rem 1.1rem;font-size:.73rem;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;font-weight:500;}
+[dir=rtl] th{text-align:right;letter-spacing:0;text-transform:none;}
+td{padding:.9rem 1.1rem;font-size:.85rem;color:rgba(255,255,255,.8);border-bottom:1px solid rgba(255,255,255,.04);}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:rgba(255,255,255,.02);}
+.badge{padding:.22rem .65rem;border-radius:20px;font-size:.7rem;font-weight:500;}
+.badge-confirmed{background:rgba(45,122,79,.15);color:#4CAF82;}
+.badge-pending{background:rgba(201,169,110,.15);color:var(--gold);}
+.badge-done{background:rgba(42,69,96,.5);color:var(--muted);}
+.action-btn{background:transparent;border:1px solid var(--border);color:rgba(255,255,255,.7);padding:.28rem .75rem;border-radius:2px;font-size:.73rem;cursor:pointer;margin-right:4px;transition:.2s;}
+.action-btn:hover{border-color:var(--gold);color:var(--gold);}
+.action-btn.danger:hover{border-color:#e74c3c;color:#e74c3c;}
+
+/* CALENDAR / VIEW */
+.view-tabs{display:flex;gap:.5rem;margin-bottom:1.4rem;}
+.view-tab{background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--muted);padding:.5rem 1.2rem;border-radius:2px;font-size:.83rem;cursor:pointer;transition:.2s;}
+.view-tab.active{background:var(--gold);color:var(--navy);border-color:var(--gold);font-weight:600;}
+.cal-nav{display:flex;align-items:center;gap:1rem;margin-bottom:1rem;}
+.cal-nav button{background:transparent;border:1px solid var(--border);color:var(--muted);padding:.4rem .9rem;border-radius:2px;cursor:pointer;font-size:.85rem;transition:.2s;}
+.cal-nav button:hover{border-color:var(--gold);color:var(--gold);}
+.cal-nav span{color:var(--white);font-size:1rem;font-weight:500;}
+.day-col{background:var(--navy-mid);border:1px solid var(--border);border-radius:4px;overflow:hidden;}
+.day-col-header{background:rgba(201,169,110,.1);padding:.7rem 1rem;border-bottom:1px solid var(--border);}
+.day-col-header .dc-date{color:var(--white);font-size:.88rem;font-weight:500;}
+.day-col-header .dc-day{color:var(--muted);font-size:.73rem;}
+.day-col-header.today-header{background:rgba(201,169,110,.2);}
+.day-slot-row{display:flex;gap:.4rem;padding:.45rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);align-items:center;}
+.day-slot-time{font-size:.73rem;color:var(--muted);width:62px;flex-shrink:0;}
+.day-slot-appt{flex:1;background:rgba(45,122,79,.15);border:1px solid rgba(45,122,79,.3);border-radius:3px;padding:.3rem .6rem;font-size:.75rem;color:#4CAF82;}
+.day-slot-empty{flex:1;font-size:.73rem;color:rgba(255,255,255,.15);}
+.week-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:.8rem;}
+.vacation-badge{background:rgba(192,57,43,.15);border:1px solid rgba(192,57,43,.3);border-radius:3px;padding:.3rem .6rem;font-size:.75rem;color:#e74c3c;}
+
+/* MESSAGES */
+.messages-container{display:grid;grid-template-columns:270px 1fr;gap:1rem;height:520px;}
+.msg-list{background:var(--navy-mid);border:1px solid var(--border);border-radius:4px;overflow-y:auto;}
+.msg-item{padding:.95rem 1.1rem;border-bottom:1px solid var(--border);cursor:pointer;transition:.2s;}
+.msg-item:hover,.msg-item.active{background:rgba(201,169,110,.08);}
+.msg-item-name{font-size:.85rem;color:var(--white);font-weight:500;}
+.msg-item-preview{font-size:.75rem;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.msg-item-time{font-size:.68rem;color:var(--muted);float:right;}
+[dir=rtl] .msg-item-time{float:left;}
+.chat-container{background:var(--navy-mid);border:1px solid var(--border);border-radius:4px;display:flex;flex-direction:column;}
+.chat-header{padding:1rem 1.4rem;border-bottom:1px solid var(--border);}
+.chat-header h4{color:var(--white);font-size:.93rem;font-weight:500;}
+.chat-messages{flex:1;padding:1.1rem;overflow-y:auto;display:flex;flex-direction:column;gap:.8rem;}
+.chat-bubble{max-width:70%;padding:.65rem .95rem;border-radius:12px;font-size:.85rem;line-height:1.5;}
+.chat-bubble.sent{background:var(--gold);color:var(--navy);align-self:flex-end;border-bottom-right-radius:4px;}
+.chat-bubble.recv{background:rgba(255,255,255,.07);color:rgba(255,255,255,.85);align-self:flex-start;border-bottom-left-radius:4px;}
+.chat-bubble-time{font-size:.68rem;opacity:.6;margin-top:4px;}
+.chat-input-row{padding:.9rem;border-top:1px solid var(--border);display:flex;gap:.7rem;}
+.chat-input-row input{flex:1;background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--white);padding:.6rem .95rem;border-radius:2px;font-size:.85rem;outline:none;}
+.chat-input-row input:focus{border-color:var(--gold);}
+.chat-send-btn{background:var(--gold);color:var(--navy);border:none;padding:.6rem 1.1rem;border-radius:2px;font-weight:600;font-size:.85rem;cursor:pointer;}
+
+/* PRESCRIPTIONS */
+.rx-form{background:var(--navy-mid);border:1px solid var(--border);border-radius:4px;padding:1.8rem;}
+.rx-form h3{color:var(--white);margin-bottom:1.3rem;font-weight:400;font-size:1.2rem;}
+.rx-form .form-group label{color:var(--gold-light);}
+.rx-form .form-group input,.rx-form .form-group select,.rx-form .form-group textarea{background:rgba(255,255,255,.05);border-color:var(--border);color:var(--white);}
+.rx-form .form-group input:focus,.rx-form .form-group select:focus,.rx-form .form-group textarea:focus{border-color:var(--gold);background:rgba(255,255,255,.08);}
+.rx-item{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:4px;padding:.95rem 1.1rem;margin-bottom:.7rem;display:flex;justify-content:space-between;align-items:center;}
+.rx-item-info h4{color:var(--white);font-size:.88rem;font-weight:500;}
+.rx-item-info p{color:var(--muted);font-size:.78rem;margin-top:2px;}
+.upload-area{border:2px dashed var(--border);border-radius:4px;padding:1.8rem;text-align:center;cursor:pointer;transition:.2s;margin-bottom:1.1rem;}
+.upload-area:hover{border-color:var(--gold);background:rgba(201,169,110,.05);}
+.upload-area p{color:var(--muted);font-size:.85rem;}
+.upload-icon{font-size:1.8rem;margin-bottom:.5rem;}
+
+/* DOCTORS PANEL */
+.doc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:1.5rem;}
+.doc-card{background:var(--navy-mid);border:1px solid var(--border);border-radius:4px;padding:1.4rem;position:relative;}
+.doc-card h4{color:var(--white);font-size:.95rem;margin-bottom:.3rem;}
+.doc-card p{color:var(--muted);font-size:.8rem;}
+.doc-remove{position:absolute;top:.7rem;right:.7rem;background:transparent;border:1px solid rgba(231,76,60,.3);color:#e74c3c;padding:.2rem .6rem;border-radius:2px;font-size:.72rem;cursor:pointer;transition:.2s;}
+[dir=rtl] .doc-remove{right:auto;left:.7rem;}
+.doc-remove:hover{background:rgba(231,76,60,.1);}
+.add-doc-form{background:var(--navy-mid);border:1px solid var(--border);border-radius:4px;padding:1.5rem;margin-top:.5rem;}
+.add-doc-form h3{color:var(--white);font-size:1rem;margin-bottom:1rem;font-weight:500;}
+
+/* VACATIONS PANEL */
+.vac-list{margin-bottom:1.5rem;}
+.vac-item{background:var(--navy-mid);border:1px solid var(--border);border-radius:4px;padding:1rem 1.2rem;margin-bottom:.7rem;display:flex;justify-content:space-between;align-items:center;}
+.vac-item-info h4{color:var(--white);font-size:.88rem;}
+.vac-item-info p{color:var(--muted);font-size:.78rem;margin-top:2px;}
+.add-vac-form{background:var(--navy-mid);border:1px solid var(--border);border-radius:4px;padding:1.5rem;}
+.add-vac-form h3{color:var(--white);font-size:1rem;margin-bottom:1rem;font-weight:500;}
+.add-vac-form .form-group label{color:var(--gold-light);}
+.add-vac-form .form-group input,.add-vac-form .form-group select,.add-vac-form .form-group textarea{background:rgba(255,255,255,.05);border-color:var(--border);color:var(--white);}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:2000;display:none;align-items:center;justify-content:center;}
+.modal-overlay.show{display:flex;}
+.modal{background:var(--navy-mid);border:1px solid var(--border);border-radius:8px;padding:1.8rem;width:500px;max-width:92vw;max-height:90vh;overflow-y:auto;}
+.modal h3{color:var(--white);font-size:1.35rem;margin-bottom:1.4rem;font-weight:400;}
+.modal .form-group label{color:var(--gold-light);}
+.modal .form-group input,.modal .form-group select,.modal .form-group textarea{background:rgba(255,255,255,.05);border-color:var(--border);color:var(--white);}
+.modal .form-group input:focus,.modal .form-group select:focus{border-color:var(--gold);}
+.modal-btns{display:flex;gap:.7rem;justify-content:flex-end;margin-top:1.4rem;}
+[dir=rtl] .modal-btns{flex-direction:row-reverse;}
+.modal-close{background:transparent;border:1px solid var(--border);color:var(--muted);padding:.55rem 1.1rem;border-radius:2px;cursor:pointer;}
+.modal-save{background:var(--gold);color:var(--navy);border:none;padding:.55rem 1.4rem;border-radius:2px;font-weight:600;cursor:pointer;}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo" id="nav-logo">Dr. Alaa Said <span>Abosalem</span></div>
+  <div class="nav-links">
+    <a onclick="showPage('home')" id="nl-home">Home</a>
+    <a onclick="showPage('booking')" id="nl-book">Book Appointment</a>
+    <a onclick="showPage('admin')" id="nl-admin">Admin Portal</a>
+  </div>
+  <div style="display:flex;gap:.6rem;align-items:center">
+    <button class="lang-btn" id="lang-toggle" onclick="toggleLang()">🌐 عربي</button>
+    <button class="nav-btn" onclick="showPage('booking')" id="nl-bookbtn">Book Now</button>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div id="page-home" class="page active">
+  <section class="hero">
+    <div class="hero-bg"></div><div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow" id="h-eyebrow">Exceptional Dental Care</div>
+      <h1 id="h-title">Your Smile is Our <em>Masterpiece</em></h1>
+      <p id="h-sub">World-class dental care delivered with precision, compassion, and artistry. Serving Al-Qalyubia and beyond.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('booking')" id="h-btn1">Book Appointment</button>
+        <button class="btn-outline" onclick="document.getElementById('svc-section').scrollIntoView({behavior:'smooth'})" id="h-btn2">Our Services</button>
+      </div>
+    </div>
+    <div class="hero-image"><div class="hero-tooth-art">🦷</div></div>
+    <div class="hero-stat-bar">
+      <div class="hero-stat"><div class="hero-stat-num">20+</div><div class="hero-stat-label" id="hs1">Years of Excellence</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">8,500</div><div class="hero-stat-label" id="hs2">Happy Patients</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">12</div><div class="hero-stat-label" id="hs3">Specialist Dentists</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">98%</div><div class="hero-stat-label" id="hs4">Satisfaction Rate</div></div>
+    </div>
+  </section>
+
+  <section class="section" id="svc-section" style="background:var(--cream-dark);">
+    <div class="section-eyebrow" id="svc-eyebrow">What We Offer</div>
+    <h2 class="section-title" id="svc-title">Comprehensive <em>Dental Services</em></h2>
+    <p class="section-sub" id="svc-sub">From routine check-ups to full smile transformations, every treatment is performed with the highest standards.</p>
+    <div class="services-grid" id="services-grid">
+      <div class="service-card"><div class="service-icon">✨</div><h3 id="s1t">Teeth Whitening</h3><p id="s1p">Advanced laser treatments brightening your smile up to 10 shades in a single session.</p></div>
+      <div class="service-card"><div class="service-icon">🦷</div><h3 id="s2t">Dental Implants</h3><p id="s2p">Permanent replacements that look, feel, and function exactly like natural teeth.</p></div>
+      <div class="service-card"><div class="service-icon">🔬</div><h3 id="s3t">Orthodontics</h3><p id="s3p">Invisible aligners and braces tailored to your bite and aesthetic goals.</p></div>
+      <div class="service-card"><div class="service-icon">🛡️</div><h3 id="s4t">Preventive Care</h3><p id="s4p">Check-ups, cleanings, and x-rays to keep your teeth healthy for life.</p></div>
+      <div class="service-card"><div class="service-icon">💎</div><h3 id="s5t">Porcelain Veneers</h3><p id="s5p">Ultra-thin ceramic shells covering imperfections for a flawless smile.</p></div>
+      <div class="service-card"><div class="service-icon">🩹</div><h3 id="s6t">Dental Fillings</h3><p id="s6p">Composite and amalgam fillings restoring decayed teeth to full function and aesthetics.</p></div>
+      <div class="service-card"><div class="service-icon">🩺</div><h3 id="s7t">Oral Surgery</h3><p id="s7p">Extractions, wisdom teeth removal, and surgical procedures performed with expert care.</p></div>
+      <div class="service-card"><div class="service-icon">🦷</div><h3 id="s8t">Fixed &amp; Removable Prosthesis</h3><p id="s8p">Custom crowns, bridges, dentures, and partials restoring function and a natural appearance.</p></div>
+      <div class="service-card"><div class="service-icon">🔩</div><h3 id="s9t">Root Canal Filling</h3><p id="s9p">Precise endodontic treatment saving infected teeth and relieving pain effectively.</p></div>
+    </div>
+  </section>
+
+  <div class="info-strip">
+    <div class="info-item">
+      <div class="info-icon">📍</div>
+      <div class="info-text">
+        <h4 id="loc-title">Our Location</h4>
+        <p><a href="https://maps.google.com/?q=59G2%2BRH2,+Al+Zawyah,+Al+Qalg,+Al+Khankah,+Al-Qalyubia+Governorate+6345312" target="_blank">59G2+RH2, Al Zawyah, Al Qalg<br>Al Khankah, Al-Qalyubia 6345312</a></p>
+      </div>
+    </div>
+    <div class="info-item">
+      <div class="info-icon">📞</div>
+      <div class="info-text">
+        <h4 id="ph-title">Phone &amp; WhatsApp</h4>
+        <p><a href="tel:+201553994660">01553994660</a></p>
+      </div>
+    </div>
+    <div class="info-item">
+      <div class="info-icon">🕐</div>
+      <div class="info-text">
+        <h4 id="hr-title">Opening Hours</h4>
+        <p id="hr-text">Sun – Thu: 6:00 PM – 12:00 AM<br>Fri &amp; Sat: Closed</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-logo" id="footer-logo">Dr. Alaa Said Abosalem Dental Clinic</div>
+    <p id="footer-copy">© 2025 Dr. Alaa Said Abosalem Dental Clinic. All rights reserved.</p>
+  </div>
+</div>
+
+<!-- BOOKING -->
+<div id="page-booking" class="page">
+  <div class="booking-wrapper">
+    <div class="booking-header">
+      <div class="section-eyebrow" style="text-align:center" id="bk-eyebrow">Book Your Visit</div>
+      <h2 class="section-title" style="font-size:2.8rem;text-align:center" id="bk-title">Schedule an <em>Appointment</em></h2>
+      <p style="color:var(--muted);margin-top:.5rem" id="bk-sub">Your appointment will be confirmed instantly</p>
+    </div>
+    <div class="booking-card" id="booking-form-card">
+      <div class="form-row">
+        <div class="form-group"><label id="lbl-fname">First Name</label><input type="text" id="b-fname" placeholder="Ahmed"/></div>
+        <div class="form-group"><label id="lbl-lname">Last Name</label><input type="text" id="b-lname" placeholder="Hassan"/></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group full"><label id="lbl-phone">Phone Number</label><input type="tel" id="b-phone" placeholder="01X XXXX XXXX"/></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label id="lbl-doctor">Doctor</label>
+          <select id="b-doctor" onchange="refreshSlots()">
+            <option value="" id="doc-opt0">Select a doctor</option>
+          </select>
+        </div>
+        <div class="form-group"><label id="lbl-date">Preferred Date</label><input type="date" id="b-date" onchange="refreshSlots()" min=""/></div>
+      </div>
+      <div class="form-group full" id="slot-section" style="margin-bottom:1.2rem;display:none">
+        <label id="lbl-slots">Available Time Slots</label>
+        <div id="slot-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:.45rem;margin-top:.5rem;"></div>
+        <input type="hidden" id="b-time"/>
+        <p id="slot-hint" style="font-size:.76rem;color:var(--muted);margin-top:.5rem"></p>
+      </div>
+      <p id="slot-prompt" style="font-size:.8rem;color:var(--muted);margin-bottom:1.2rem">👆 Select a doctor and date to see available slots</p>
+      <div class="form-row">
+        <div class="form-group full"><label id="lbl-notes">Notes / Concerns</label><textarea id="b-notes" placeholder="Any special requests or concerns..."></textarea></div>
+      </div>
+      <button class="submit-btn" onclick="submitBooking()" id="bk-submit">Confirm Appointment</button>
+    </div>
+    <div class="success-msg" id="booking-success">
+      <div class="check">✅</div>
+      <h3 id="suc-title">Appointment Confirmed!</h3>
+      <p id="suc-sub">Your appointment is confirmed. We look forward to seeing you!</p>
+      <button class="btn-primary" style="margin-top:1.5rem" onclick="resetBooking()" id="suc-again">Book Another</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN -->
+<div id="page-admin" class="page">
+  <div class="admin-login" id="admin-login-form">
+    <div class="section-eyebrow" id="adm-ey">Secure Access</div>
+    <h2 id="adm-h2">Admin<br>Portal</h2>
+    <p id="adm-p">Enter your credentials to access the clinic management system.</p>
+    <div class="form-group" style="margin-bottom:1rem"><label id="adm-lu">Username</label><input type="text" id="admin-user" placeholder="admin"/></div>
+    <div class="form-group" style="margin-bottom:1.4rem"><label id="adm-lp">Password</label><input type="password" id="admin-pass" placeholder="••••••••"/></div>
+    <p style="font-size:.73rem;color:var(--muted);margin-bottom:1rem" id="adm-hint">Demo: <strong style="color:var(--gold)">admin</strong> / <strong style="color:var(--gold)">1234</strong></p>
+    <button class="submit-btn" style="background:var(--gold);color:var(--navy)" onclick="adminLogin()" id="adm-signin">Sign In</button>
+    <p id="login-error" style="color:#e74c3c;font-size:.8rem;margin-top:.7rem;display:none">Invalid credentials.</p>
+  </div>
+
+  <div class="admin-dashboard" id="admin-dashboard">
+    <div class="admin-sidebar">
+      <div style="padding:.9rem 1.4rem 1.2rem;border-bottom:1px solid var(--border)">
+        <div style="font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:.2rem" id="sb-clinic">Dr. Alaa Said Abosalem</div>
+        <div style="font-size:.78rem;color:rgba(255,255,255,.5)" id="sb-dash">Admin Dashboard</div>
+      </div>
+      <div class="sidebar-item active" onclick="switchPanel('schedule')" id="si-schedule"><span>📅</span><span id="si-s-lbl">Schedule</span></div>
+      <div class="sidebar-item" onclick="switchPanel('calendar')" id="si-calendar"><span>🗓️</span><span id="si-cal-lbl">Day / Week View</span></div>
+      <div class="sidebar-item" onclick="switchPanel('patients')" id="si-patients"><span>👥</span><span id="si-p-lbl">Patients</span></div>
+      <div class="sidebar-item" onclick="switchPanel('doctors')" id="si-doctors"><span>🩺</span><span id="si-doc-lbl">Doctors</span></div>
+      <div class="sidebar-item" onclick="switchPanel('vacations')" id="si-vacations"><span>🏖️</span><span id="si-vac-lbl">Days Off</span></div>
+      <div class="sidebar-item" onclick="switchPanel('messages')" id="si-messages"><span>💬</span><span id="si-m-lbl">Messages</span></div>
+      <div class="sidebar-item" onclick="switchPanel('prescriptions')" id="si-prescriptions"><span>📋</span><span id="si-rx-lbl">Prescriptions</span></div>
+      <div style="position:absolute;bottom:1.2rem;left:0;right:0;padding:0 1.2rem">
+        <div style="padding:.7rem 0;border-top:1px solid var(--border)">
+          <div style="font-size:.78rem;color:rgba(255,255,255,.5)" id="sb-loggedas">Logged in as</div>
+          <div style="font-size:.85rem;color:var(--white)" id="sb-admin">Admin</div>
+        </div>
+        <button onclick="adminLogout()" id="sb-logout" style="width:100%;background:transparent;border:1px solid var(--border);color:rgba(255,255,255,.5);padding:.45rem;border-radius:2px;cursor:pointer;font-size:.78rem;transition:.2s" onmouseover="this.style.color='#e74c3c';this.style.borderColor='#e74c3c'" onmouseout="this.style.color='rgba(255,255,255,.5)';this.style.borderColor='var(--border)'">Sign Out</button>
+      </div>
+    </div>
+
+    <div class="admin-main">
+      <!-- SCHEDULE -->
+      <div class="admin-panel active" id="panel-schedule">
+        <h2 class="panel-title" id="pt-sched">Appointment Schedule</h2>
+        <p class="panel-sub" id="ps-sched">Manage all appointments</p>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-num" id="stat-today">0</div><div class="stat-label" id="stat-today-lbl">Today</div></div>
+          <div class="stat-card"><div class="stat-num" id="stat-pending">0</div><div class="stat-label" id="stat-pend-lbl">Pending</div></div>
+          <div class="stat-card"><div class="stat-num" id="stat-week">0</div><div class="stat-label" id="stat-week-lbl">This Week</div></div>
+          <div class="stat-card"><div class="stat-num" id="stat-total">0</div><div class="stat-label" id="stat-tot-lbl">Total Patients</div></div>
+        </div>
+        <div class="table-container">
+          <div class="table-header"><h3 id="tbl-all">All Appointments</h3><button class="action-btn" onclick="openAddModal()" id="tbl-add">+ Add</button></div>
+          <table><thead><tr><th id="th1">Patient</th><th id="th2">Date</th><th id="th3">Time</th><th id="th4">Doctor</th><th id="th5">Status</th><th id="th6">Actions</th></tr></thead><tbody id="appointments-table"></tbody></table>
+        </div>
+      </div>
+
+      <!-- CALENDAR VIEW -->
+      <div class="admin-panel" id="panel-calendar">
+        <h2 class="panel-title" id="pt-cal">Day / Week View</h2>
+        <p class="panel-sub" id="ps-cal">Visual overview of the clinic schedule</p>
+        <div class="view-tabs">
+          <button class="view-tab active" onclick="switchCalView('day')" id="vt-day">Day View</button>
+          <button class="view-tab" onclick="switchCalView('week')" id="vt-week">Week View</button>
+        </div>
+        <div class="cal-nav">
+          <button onclick="calNav(-1)">◀</button>
+          <span id="cal-label"></span>
+          <button onclick="calNav(1)">▶</button>
+          <button onclick="calGoToday()" style="margin-left:.5rem;font-size:.78rem">Today</button>
+        </div>
+        <div id="cal-body"></div>
+      </div>
+
+      <!-- PATIENTS -->
+      <div class="admin-panel" id="panel-patients">
+        <h2 class="panel-title" id="pt-pat">Patient Records</h2>
+        <p class="panel-sub" id="ps-pat">All registered patients</p>
+        <div class="table-container">
+          <div class="table-header"><h3 id="tbl-pat">Patients</h3></div>
+          <table><thead><tr><th id="pth1">Name</th><th id="pth2">Phone</th><th id="pth3">Last Visit</th><th id="pth4">Doctor</th></tr></thead><tbody id="patients-table"></tbody></table>
+        </div>
+      </div>
+
+      <!-- DOCTORS -->
+      <div class="admin-panel" id="panel-doctors">
+        <h2 class="panel-title" id="pt-doc">Doctors</h2>
+        <p class="panel-sub" id="ps-doc">Add or remove doctors from the system</p>
+        <div class="doc-grid" id="doc-grid"></div>
+        <div class="add-doc-form">
+          <h3 id="add-doc-h3">Add New Doctor</h3>
+          <div class="form-row" style="margin-bottom:1rem">
+            <div class="form-group"><label id="doc-lbl-name" style="color:var(--gold-light)">Full Name</label><input type="text" id="doc-name-inp" placeholder="Dr. Name" style="background:rgba(255,255,255,.05);border-color:var(--border);color:var(--white)"/></div>
+            <div class="form-group"><label id="doc-lbl-spec" style="color:var(--gold-light)">Speciality</label><input type="text" id="doc-spec-inp" placeholder="General Dentist" style="background:rgba(255,255,255,.05);border-color:var(--border);color:var(--white)"/></div>
+          </div>
+          <button class="submit-btn" style="background:var(--gold);color:var(--navy);margin-top:0;letter-spacing:0;text-transform:none;width:auto;padding:.6rem 1.6rem" onclick="addDoctor()" id="doc-add-btn">Add Doctor</button>
+        </div>
+      </div>
+
+      <!-- VACATIONS -->
+      <div class="admin-panel" id="panel-vacations">
+        <h2 class="panel-title" id="pt-vac">Days Off &amp; Vacations</h2>
+        <p class="panel-sub" id="ps-vac">Block dates so patients cannot book on those days</p>
+        <div class="vac-list" id="vac-list"></div>
+        <div class="add-vac-form">
+          <h3 id="vac-h3">Add Day Off / Vacation</h3>
+          <div class="form-row" style="margin-bottom:1rem">
+            <div class="form-group"><label id="vac-lbl-from" style="color:var(--gold-light)">From Date</label><input type="date" id="vac-from" style="background:rgba(255,255,255,.05);border-color:var(--border);color:var(--white)"/></div>
+            <div class="form-group"><label id="vac-lbl-to" style="color:var(--gold-light)">To Date</label><input type="date" id="vac-to" style="background:rgba(255,255,255,.05);border-color:var(--border);color:var(--white)"/></div>
+          </div>
+          <div class="form-row" style="margin-bottom:1rem">
+            <div class="form-group"><label id="vac-lbl-doc" style="color:var(--gold-light)">Doctor (optional)</label>
+              <select id="vac-doc" style="background:rgba(255,255,255,.05);border-color:var(--border);color:var(--white)">
+                <option value="">All Doctors</option>
+              </select>
+            </div>
+            <div class="form-group"><label id="vac-lbl-reason" style="color:var(--gold-light)">Reason</label><input type="text" id="vac-reason" placeholder="Vacation / National Holiday" style="background:rgba(255,255,255,.05);border-color:var(--border);color:var(--white)"/></div>
+          </div>
+          <button class="submit-btn" style="background:var(--gold);color:var(--navy);margin-top:0;letter-spacing:0;text-transform:none;width:auto;padding:.6rem 1.6rem" onclick="addVacation()" id="vac-add-btn">Add Day Off</button>
+        </div>
+      </div>
+
+      <!-- MESSAGES -->
+      <div class="admin-panel" id="panel-messages">
+        <h2 class="panel-title" id="pt-msg">Messages</h2>
+        <p class="panel-sub" id="ps-msg">Doctor–patient communication</p>
+        <div class="messages-container">
+          <div class="msg-list" id="msg-list"></div>
+          <div class="chat-container">
+            <div class="chat-header"><h4 id="chat-patient-name">Select a conversation</h4></div>
+            <div class="chat-messages" id="chat-messages"></div>
+            <div class="chat-input-row">
+              <input type="text" id="chat-input" placeholder="Type a message..." onkeydown="if(event.key==='Enter')sendMessage()"/>
+              <button class="chat-send-btn" onclick="sendMessage()" id="chat-send">Send</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRESCRIPTIONS -->
+      <div class="admin-panel" id="panel-prescriptions">
+        <h2 class="panel-title" id="pt-rx">Prescriptions</h2>
+        <p class="panel-sub" id="ps-rx">Issue and manage patient prescriptions</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.4rem">
+          <div class="rx-form">
+            <h3 id="rx-h3">Issue New Prescription</h3>
+            <div class="form-group" style="margin-bottom:1rem"><label id="rx-lbl-pat">Patient</label><select id="rx-patient"><option value="">—</option></select></div>
+            <div class="form-group" style="margin-bottom:1rem"><label id="rx-lbl-med">Medication</label><input type="text" id="rx-med" placeholder="e.g. Amoxicillin 500mg"/></div>
+            <div class="form-row" style="margin-bottom:1rem">
+              <div class="form-group"><label id="rx-lbl-dos">Dosage</label><input type="text" id="rx-dosage" placeholder="3x daily"/></div>
+              <div class="form-group"><label id="rx-lbl-dur">Duration</label><input type="text" id="rx-dur" placeholder="7 days"/></div>
+            </div>
+            <div class="form-group" style="margin-bottom:1rem"><label id="rx-lbl-not">Notes</label><textarea id="rx-notes" placeholder="Additional instructions..." style="min-height:65px"></textarea></div>
+            <div class="upload-area" onclick="document.getElementById('rx-file').click()">
+              <div class="upload-icon">📎</div>
+              <p id="rx-up1">Click to upload prescription PDF or image</p>
+              <p style="font-size:.73rem;margin-top:.3rem" id="rx-up2">PDF, JPG, PNG up to 10MB</p>
+              <input type="file" id="rx-file" style="display:none" accept=".pdf,.jpg,.png" onchange="fileChosen(this)"/>
+            </div>
+            <p id="rx-file-name" style="font-size:.78rem;color:var(--gold);margin-bottom:.7rem;display:none"></p>
+            <button class="submit-btn" style="background:var(--gold);color:var(--navy);margin-top:0" onclick="addPrescription()" id="rx-issue">Issue Prescription</button>
+          </div>
+          <div style="background:var(--navy-mid);border:1px solid var(--border);border-radius:4px;padding:1.2rem 1.4rem">
+            <h3 style="color:var(--white);font-size:.95rem;font-weight:500;margin-bottom:1rem" id="rx-recent">Recent Prescriptions</h3>
+            <div id="rx-list"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="edit-modal">
+  <div class="modal">
+    <h3 id="modal-title">Edit Appointment</h3>
+    <input type="hidden" id="modal-id"/>
+    <div class="form-row">
+      <div class="form-group"><label id="ml-fn">First Name</label><input type="text" id="m-fname"/></div>
+      <div class="form-group"><label id="ml-ln">Last Name</label><input type="text" id="m-lname"/></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label id="ml-dt">Date</label><input type="date" id="m-date"/></div>
+      <div class="form-group"><label id="ml-tm">Time</label>
+        <select id="m-time">
+          <option>6:00 PM</option><option>6:30 PM</option><option>7:00 PM</option><option>7:30 PM</option>
+          <option>8:00 PM</option><option>8:30 PM</option><option>9:00 PM</option><option>9:30 PM</option>
+          <option>10:00 PM</option><option>10:30 PM</option><option>11:00 PM</option><option>11:30 PM</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label id="ml-st">Status</label>
+        <select id="m-status"><option value="confirmed">Confirmed</option><option value="pending">Pending</option><option value="done">Done</option></select>
+      </div>
+      <div class="form-group"><label id="ml-dc">Doctor</label><select id="m-doctor"></select></div>
+    </div>
+    <div class="modal-btns">
+      <button class="modal-close" onclick="closeModal()" id="m-cancel">Cancel</button>
+      <button class="modal-save" onclick="saveAppointment()" id="m-save">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== DATA =====
+let doctors = [
+  {name:'Dr. Alaa Said Abosalem', spec:'General & Cosmetic Dentistry'},
+  {name:'Dr. Nadia El-Sayed', spec:'Orthodontics'},
+  {name:'Dr. Karim Farouk', spec:'Oral Surgery'},
+];
+let appointments = [
+  {id:1,fname:'يوسف',lname:'محمود',phone:'01098765432',date:'2025-05-14',time:'7:00 PM',doctor:'Dr. Alaa Said Abosalem',status:'confirmed',notes:''},
+  {id:2,fname:'سارة',lname:'علي',phone:'01123456789',date:'2025-05-14',time:'9:00 PM',doctor:'Dr. Nadia El-Sayed',status:'confirmed',notes:''},
+  {id:3,fname:'خالد',lname:'نور',phone:'01234567890',date:'2025-05-13',time:'8:00 PM',doctor:'Dr. Alaa Said Abosalem',status:'done',notes:''},
+  {id:4,fname:'منى',lname:'حسن',phone:'01011112222',date:'2025-05-15',time:'6:30 PM',doctor:'Dr. Karim Farouk',status:'confirmed',notes:'زيارة أولى'},
+];
+let nextId=5, isAddMode=false;
+let vacations=[
+  {id:1,from:'2025-06-05',to:'2025-06-07',doctor:'',reason:'Eid Al-Adha Holiday'},
+];
+let vacNextId=2;
+let conversations={
+  1:{name:'يوسف محمود',msgs:[{from:'patient',text:'مرحباً دكتور، عندي ألم في الضرس',time:'9:10 م'},{from:'doctor',text:'صباح الخير يا يوسف، منذ متى وعندك هذا الألم؟',time:'9:12 م'}]},
+  2:{name:'سارة علي',msgs:[{from:'patient',text:'مرحباً، هل يمكنني تغيير موعدي؟',time:'11:30 ص'},{from:'doctor',text:'بالطبع! أي وقت يناسبك؟',time:'11:45 ص'}]},
+};
+let activeChatId=1;
+let prescriptions=[{id:1,patient:'خالد نور',med:'Amoxicillin 500mg',dosage:'3× daily',dur:'7 days',notes:'Take with food',date:'2025-05-13',file:null}];
+let rxNextId=2;
+let calView='day', calDate=new Date();
+
+// ===== LANGUAGE =====
+let isArabic=false;
+const TL={
+  en:{'nav-logo':'Dr. Alaa Said <span>Abosalem</span>','nl-home':'Home','nl-book':'Book Appointment','nl-admin':'Admin Portal','nl-bookbtn':'Book Now','h-eyebrow':'Exceptional Dental Care','h-title':'Your Smile is Our <em>Masterpiece</em>','h-sub':'World-class dental care delivered with precision, compassion, and artistry. Serving Al-Qalyubia and beyond.','h-btn1':'Book Appointment','h-btn2':'Our Services','hs1':'Years of Excellence','hs2':'Happy Patients','hs3':'Specialist Dentists','hs4':'Satisfaction Rate','svc-eyebrow':'What We Offer','svc-title':'Comprehensive <em>Dental Services</em>','svc-sub':'From routine check-ups to full smile transformations, every treatment is performed with the highest standards.','s1t':'Teeth Whitening','s1p':'Advanced laser treatments brightening your smile up to 10 shades.','s2t':'Dental Implants','s2p':'Permanent replacements that look, feel, and function like natural teeth.','s3t':'Orthodontics','s3p':'Invisible aligners and braces tailored to your bite and goals.','s4t':'Preventive Care','s4p':'Check-ups, cleanings, and x-rays to keep your teeth healthy.','s5t':'Porcelain Veneers','s5p':'Ultra-thin ceramic shells covering imperfections for a flawless smile.','s6t':'Dental Fillings','s6p':'Composite and amalgam fillings restoring decayed teeth to full function.','s7t':'Oral Surgery','s7p':'Extractions, wisdom teeth removal, and surgical procedures with expert care.','s8t':'Fixed & Removable Prosthesis','s8p':'Custom crowns, bridges, dentures and partials restoring function.','s9t':'Root Canal Filling','s9p':'Precise endodontic treatment saving infected teeth and relieving pain.','loc-title':'Our Location','ph-title':'Phone & WhatsApp','hr-title':'Opening Hours','hr-text':'Sun – Thu: 6:00 PM – 12:00 AM<br>Fri & Sat: Closed','footer-logo':'Dr. Alaa Said Abosalem Dental Clinic','footer-copy':'© 2025 Dr. Alaa Said Abosalem Dental Clinic. All rights reserved.','bk-eyebrow':'Book Your Visit','bk-title':'Schedule an <em>Appointment</em>','bk-sub':'Your appointment will be confirmed instantly','lbl-fname':'First Name','lbl-lname':'Last Name','lbl-phone':'Phone Number','lbl-doctor':'Doctor','lbl-date':'Preferred Date','doc-opt0':'Select a doctor','lbl-slots':'Available Time Slots','slot-prompt':'👆 Select a doctor and date to see available slots','lbl-notes':'Notes / Concerns','bk-submit':'Confirm Appointment','suc-title':'Appointment Confirmed!','suc-sub':'Your appointment is confirmed. We look forward to seeing you!','suc-again':'Book Another','adm-ey':'Secure Access','adm-h2':'Admin<br>Portal','adm-p':'Enter your credentials to access the system.','adm-lu':'Username','adm-lp':'Password','adm-hint':'Demo: <strong style="color:var(--gold)">admin</strong> / <strong style="color:var(--gold)">1234</strong>','adm-signin':'Sign In','login-error':'Invalid credentials.','sb-clinic':'Dr. Alaa Said Abosalem','sb-dash':'Admin Dashboard','si-s-lbl':'Schedule','si-cal-lbl':'Day / Week View','si-p-lbl':'Patients','si-doc-lbl':'Doctors','si-vac-lbl':'Days Off','si-m-lbl':'Messages','si-rx-lbl':'Prescriptions','sb-loggedas':'Logged in as','sb-admin':'Admin','sb-logout':'Sign Out','pt-sched':'Appointment Schedule','ps-sched':'Manage all appointments','stat-today-lbl':'Today','stat-pend-lbl':'Pending','stat-week-lbl':'This Week','stat-tot-lbl':'Total Patients','tbl-all':'All Appointments','tbl-add':'+ Add','th1':'Patient','th2':'Date','th3':'Time','th4':'Doctor','th5':'Status','th6':'Actions','pt-cal':'Day / Week View','ps-cal':'Visual overview of the clinic schedule','vt-day':'Day View','vt-week':'Week View','pt-pat':'Patient Records','ps-pat':'All registered patients','tbl-pat':'Patients','pth1':'Name','pth2':'Phone','pth3':'Last Visit','pth4':'Doctor','pt-doc':'Doctors','ps-doc':'Add or remove doctors from the system','add-doc-h3':'Add New Doctor','doc-lbl-name':'Full Name','doc-lbl-spec':'Speciality','doc-add-btn':'Add Doctor','pt-vac':'Days Off & Vacations','ps-vac':'Block dates so patients cannot book on those days','vac-h3':'Add Day Off / Vacation','vac-lbl-from':'From Date','vac-lbl-to':'To Date','vac-lbl-doc':'Doctor (optional)','vac-lbl-reason':'Reason','vac-add-btn':'Add Day Off','pt-msg':'Messages','ps-msg':'Doctor–patient communication','chat-patient-name':'Select a conversation','chat-send':'Send','pt-rx':'Prescriptions','ps-rx':'Issue and manage prescriptions','rx-h3':'Issue New Prescription','rx-lbl-pat':'Patient','rx-lbl-med':'Medication','rx-lbl-dos':'Dosage','rx-lbl-dur':'Duration','rx-lbl-not':'Notes','rx-up1':'Click to upload prescription PDF or image','rx-up2':'PDF, JPG, PNG up to 10MB','rx-issue':'Issue Prescription','rx-recent':'Recent Prescriptions','modal-title-edit':'Edit Appointment','modal-title-add':'Add Appointment','ml-fn':'First Name','ml-ln':'Last Name','ml-dt':'Date','ml-tm':'Time','ml-st':'Status','ml-dc':'Doctor','m-cancel':'Cancel','m-save':'Save Changes'},
+  ar:{'nav-logo':'د. علاء سعيد <span>أبوسالم</span>','nl-home':'الرئيسية','nl-book':'احجز موعد','nl-admin':'بوابة الإدارة','nl-bookbtn':'احجز الآن','h-eyebrow':'رعاية أسنان استثنائية','h-title':'ابتسامتك هي <em>تحفتنا الفنية</em>','h-sub':'رعاية أسنان على مستوى عالمي تُقدَّم بدقة ورحمة وإتقان. نخدم القليوبية وما حولها.','h-btn1':'احجز موعد','h-btn2':'خدماتنا','hs1':'سنوات من التميز','hs2':'مريض سعيد','hs3':'طبيب متخصص','hs4':'نسبة الرضا','svc-eyebrow':'ما نقدمه','svc-title':'خدمات أسنان <em>شاملة</em>','svc-sub':'من الفحوصات الدورية إلى التحولات الكاملة للابتسامة، كل علاج يُنفَّذ بأعلى المعايير.','s1t':'تبييض الأسنان','s1p':'علاجات ليزر متقدمة تُشرق ابتسامتك حتى 10 درجات.','s2t':'زراعة الأسنان','s2p':'بدائل دائمة تبدو وتعمل تماماً مثل أسنانك الطبيعية.','s3t':'تقويم الأسنان','s3p':'محاذيات شفافة وتقويم تقليدي لاحتياجاتك الفريدة.','s4t':'الرعاية الوقائية','s4p':'فحوصات وتنظيف وأشعة للحفاظ على صحة أسنانك.','s5t':'قشور البورسلين','s5p':'قشور سيراميك رفيعة لابتسامة طبيعية لا تشوبها شائبة.','s6t':'حشو الأسنان','s6p':'حشوات كومبوزيت وأمالغم لاستعادة وظيفة الأسنان المسوسة.','s7t':'جراحة الفم','s7p':'خلع الأسنان وضروس العقل والإجراءات الجراحية بخبرة عالية.','s8t':'التركيبات الثابتة والمتحركة','s8p':'تيجان وجسور وطقم أسنان مخصصة لاستعادة الوظيفة والمظهر.','s9t':'علاج جذور','s9p':'علاج دقيق للأسنان المصابة للتخلص من الألم والحفاظ على السن.','loc-title':'موقعنا','ph-title':'هاتف وواتساب','hr-title':'ساعات العمل','hr-text':'الأحد – الخميس: 6 م – 12 ص<br>الجمعة والسبت: مغلق','footer-logo':'عيادة د. علاء سعيد أبوسالم لطب الأسنان','footer-copy':'© 2025 عيادة د. علاء سعيد أبوسالم. جميع الحقوق محفوظة.','bk-eyebrow':'احجز زيارتك','bk-title':'حدد <em>موعدك</em>','bk-sub':'سيتم تأكيد موعدك فوراً','lbl-fname':'الاسم الأول','lbl-lname':'اسم العائلة','lbl-phone':'رقم الهاتف','lbl-doctor':'الطبيب','lbl-date':'التاريخ المفضل','doc-opt0':'اختر طبيباً','lbl-slots':'المواعيد المتاحة','slot-prompt':'👆 اختر طبيباً وتاريخاً لرؤية المواعيد المتاحة','lbl-notes':'ملاحظات / مخاوف','bk-submit':'تأكيد الموعد','suc-title':'تم تأكيد الموعد!','suc-sub':'تم تأكيد موعدك. نتطلع لرؤيتك!','suc-again':'احجز موعداً آخر','adm-ey':'وصول آمن','adm-h2':'بوابة<br>الإدارة','adm-p':'أدخل بيانات الاعتماد للوصول إلى النظام.','adm-lu':'اسم المستخدم','adm-lp':'كلمة المرور','adm-hint':'تجربة: <strong style="color:var(--gold)">admin</strong> / <strong style="color:var(--gold)">1234</strong>','adm-signin':'تسجيل الدخول','login-error':'بيانات غير صحيحة.','sb-clinic':'د. علاء سعيد أبوسالم','sb-dash':'لوحة الإدارة','si-s-lbl':'الجدول','si-cal-lbl':'عرض اليوم / الأسبوع','si-p-lbl':'المرضى','si-doc-lbl':'الأطباء','si-vac-lbl':'أيام الإجازة','si-m-lbl':'الرسائل','si-rx-lbl':'الوصفات','sb-loggedas':'مسجل الدخول بـ','sb-admin':'المشرف','sb-logout':'تسجيل الخروج','pt-sched':'جدول المواعيد','ps-sched':'إدارة جميع المواعيد','stat-today-lbl':'اليوم','stat-pend-lbl':'قيد الانتظار','stat-week-lbl':'هذا الأسبوع','stat-tot-lbl':'إجمالي المرضى','tbl-all':'جميع المواعيد','tbl-add':'+ إضافة','th1':'المريض','th2':'التاريخ','th3':'الوقت','th4':'الطبيب','th5':'الحالة','th6':'إجراءات','pt-cal':'عرض اليوم / الأسبوع','ps-cal':'نظرة عامة على جدول العيادة','vt-day':'عرض اليوم','vt-week':'عرض الأسبوع','pt-pat':'سجلات المرضى','ps-pat':'جميع المرضى المسجلين','tbl-pat':'المرضى','pth1':'الاسم','pth2':'الهاتف','pth3':'آخر زيارة','pth4':'الطبيب','pt-doc':'الأطباء','ps-doc':'إضافة أو إزالة الأطباء من النظام','add-doc-h3':'إضافة طبيب جديد','doc-lbl-name':'الاسم الكامل','doc-lbl-spec':'التخصص','doc-add-btn':'إضافة طبيب','pt-vac':'أيام الإجازة والعطل','ps-vac':'حجب التواريخ حتى لا يتمكن المرضى من الحجز','vac-h3':'إضافة يوم إجازة','vac-lbl-from':'من تاريخ','vac-lbl-to':'إلى تاريخ','vac-lbl-doc':'الطبيب (اختياري)','vac-lbl-reason':'السبب','vac-add-btn':'إضافة إجازة','pt-msg':'الرسائل','ps-msg':'التواصل بين الطبيب والمريض','chat-patient-name':'اختر محادثة','chat-send':'إرسال','pt-rx':'الوصفات الطبية','ps-rx':'إصدار وإدارة الوصفات','rx-h3':'إصدار وصفة جديدة','rx-lbl-pat':'المريض','rx-lbl-med':'الدواء','rx-lbl-dos':'الجرعة','rx-lbl-dur':'المدة','rx-lbl-not':'ملاحظات','rx-up1':'انقر لرفع ملف PDF أو صورة الوصفة','rx-up2':'PDF، JPG، PNG حتى 10 ميجابايت','rx-issue':'إصدار الوصفة','rx-recent':'الوصفات الأخيرة','modal-title-edit':'تعديل الموعد','modal-title-add':'إضافة موعد','ml-fn':'الاسم الأول','ml-ln':'اسم العائلة','ml-dt':'التاريخ','ml-tm':'الوقت','ml-st':'الحالة','ml-dc':'الطبيب','m-cancel':'إلغاء','m-save':'حفظ التغييرات'}
+};
+
+function applyLang(lang){
+  const d=TL[lang];
+  Object.keys(d).forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=d[id];});
+  const ph={en:{fname:'Ahmed',lname:'Hassan',phone:'01X XXXX XXXX',notes:'Any special requests or concerns...',chat:'Type a message...'},ar:{fname:'أحمد',lname:'حسن',phone:'01X XXXX XXXX',notes:'أي طلبات خاصة أو مخاوف...',chat:'اكتب رسالة...'}};
+  const p=ph[lang];
+  document.getElementById('b-fname').placeholder=p.fname;
+  document.getElementById('b-lname').placeholder=p.lname;
+  document.getElementById('b-phone').placeholder=p.phone;
+  document.getElementById('b-notes').placeholder=p.notes;
+  document.getElementById('chat-input').placeholder=p.chat;
+  populateDoctorDropdowns();
+}
+
+function toggleLang(){
+  isArabic=!isArabic;
+  const html=document.getElementById('html-root');
+  html.setAttribute('dir',isArabic?'rtl':'ltr');
+  html.setAttribute('lang',isArabic?'ar':'en');
+  document.getElementById('lang-toggle').textContent=isArabic?'🌐 English':'🌐 عربي';
+  applyLang(isArabic?'ar':'en');
+  refreshSlots();
+  if(document.getElementById('admin-dashboard').style.display==='block')renderAll();
+}
+
+// ===== DOCTOR DROPDOWNS =====
+function populateDoctorDropdowns(){
+  const bSel=document.getElementById('b-doctor');
+  const cur=bSel.value;
+  bSel.innerHTML=`<option value="">${isArabic?'اختر طبيباً':'Select a doctor'}</option>`;
+  doctors.forEach(d=>{const o=document.createElement('option');o.value=d.name;o.textContent=d.name;bSel.appendChild(o);});
+  if(cur)bSel.value=cur;
+
+  const mSel=document.getElementById('m-doctor');
+  const mCur=mSel.value;
+  mSel.innerHTML='';
+  doctors.forEach(d=>{const o=document.createElement('option');o.value=d.name;o.textContent=d.name;mSel.appendChild(o);});
+  if(mCur)mSel.value=mCur;
+
+  const vSel=document.getElementById('vac-doc');
+  if(vSel){
+    vSel.innerHTML=`<option value="">${isArabic?'جميع الأطباء':'All Doctors'}</option>`;
+    doctors.forEach(d=>{const o=document.createElement('option');o.value=d.name;o.textContent=d.name;vSel.appendChild(o);});
+  }
+}
+
+// ===== NAVIGATION =====
+function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById('page-'+p).classList.add('active');}
+
+// ===== SLOTS =====
+const ALL_SLOTS=['6:00 PM','6:30 PM','7:00 PM','7:30 PM','8:00 PM','8:30 PM','9:00 PM','9:30 PM','10:00 PM','10:30 PM','11:00 PM','11:30 PM'];
+
+function isVacationDate(dateStr, doctorName){
+  return vacations.some(v=>{
+    const from=new Date(v.from+'T00:00:00'), to=new Date(v.to+'T23:59:59'), d=new Date(dateStr+'T12:00:00');
+    if(d<from||d>to)return false;
+    return !v.doctor||v.doctor===doctorName;
+  });
+}
+
+function getBookedSlots(date,doctor){
+  return new Set(appointments.filter(a=>a.date===date&&a.doctor===doctor&&a.status!=='cancelled').map(a=>a.time));
+}
+
+function refreshSlots(){
+  const date=document.getElementById('b-date').value;
+  const doctor=document.getElementById('b-doctor').value;
+  const section=document.getElementById('slot-section');
+  const prompt=document.getElementById('slot-prompt');
+  const grid=document.getElementById('slot-grid');
+  const hint=document.getElementById('slot-hint');
+  document.getElementById('b-time').value='';
+  if(!date||!doctor){
+    section.style.display='none';prompt.style.display='block';
+    prompt.textContent=isArabic?'👆 اختر طبيباً وتاريخاً لرؤية المواعيد المتاحة':'👆 Select a doctor and date to see available slots';
+    return;
+  }
+  const dow=new Date(date+'T00:00:00').getDay();
+  if(dow===5||dow===6){
+    section.style.display='none';prompt.style.display='block';
+    prompt.textContent=isArabic?'🚫 العيادة مغلقة الجمعة والسبت.':'🚫 Clinic closed Fri & Sat. Please choose Sun–Thu.';
+    return;
+  }
+  if(isVacationDate(date,doctor)){
+    section.style.display='none';prompt.style.display='block';
+    prompt.textContent=isArabic?'🏖️ هذا اليوم محجوز كإجازة. الرجاء اختيار تاريخ آخر.':'🏖️ This day is marked as a day off. Please choose another date.';
+    return;
+  }
+  const booked=getBookedSlots(date,doctor);
+  const available=ALL_SLOTS.filter(s=>!booked.has(s));
+  section.style.display='block';prompt.style.display='none';grid.innerHTML='';
+  ALL_SLOTS.forEach(slot=>{
+    const btn=document.createElement('button');
+    btn.type='button';btn.textContent=slot;
+    btn.className='slot-btn '+(booked.has(slot)?'slot-taken':'slot-available');
+    if(booked.has(slot)){btn.disabled=true;}else{btn.onclick=()=>selectSlot(slot,btn);}
+    grid.appendChild(btn);
+  });
+  hint.textContent=available.length>0
+    ?(isArabic?`${available.length} موعد متاح`:`${available.length} slot${available.length>1?'s':''} available — click to select`)
+    :(isArabic?'⚠️ لا توجد مواعيد متاحة. اختر تاريخاً آخر.':'⚠️ No slots available. Please choose a different date.');
+}
+
+function selectSlot(time,btn){
+  document.querySelectorAll('.slot-btn.slot-selected').forEach(b=>{b.classList.remove('slot-selected');b.classList.add('slot-available');});
+  btn.classList.remove('slot-available');btn.classList.add('slot-selected');
+  document.getElementById('b-time').value=time;
+}
+
+function submitBooking(){
+  const fname=document.getElementById('b-fname').value.trim(),lname=document.getElementById('b-lname').value.trim();
+  const phone=document.getElementById('b-phone').value.trim(),date=document.getElementById('b-date').value;
+  const time=document.getElementById('b-time').value,doctor=document.getElementById('b-doctor').value;
+  if(!fname||!lname||!phone){alert(isArabic?'الرجاء إدخال اسمك ورقم هاتفك.':'Please enter your name and phone number.');return;}
+  if(!doctor){alert(isArabic?'الرجاء اختيار طبيب.':'Please select a doctor.');return;}
+  if(!date){alert(isArabic?'الرجاء اختيار تاريخ.':'Please select a date.');return;}
+  if(!time){alert(isArabic?'الرجاء اختيار موعد متاح.':'Please select an available time slot.');return;}
+  // Double booking guard
+  const dup=appointments.find(a=>a.phone===phone&&a.date===date&&a.status!=='cancelled'&&a.status!=='done');
+  if(dup){alert(isArabic?`⚠️ لديك بالفعل موعد محجوز في ${formatDate(date)} الساعة ${dup.time}. لا يمكن حجز موعدين في نفس اليوم.`:`⚠️ You already have an appointment on ${formatDate(date)} at ${dup.time}. You cannot book two appointments on the same day.`);return;}
+  // Slot conflict guard
+  const booked=getBookedSlots(date,doctor);
+  if(booked.has(time)){alert(isArabic?'⚠️ تم حجز هذا الموعد للتو.':'⚠️ That slot was just taken. Please pick another.');refreshSlots();return;}
+  const notes=document.getElementById('b-notes').value;
+  const newAppt={id:nextId++,fname,lname,phone,date,time,doctor,status:'confirmed',notes};
+  appointments.push(newAppt);
+  document.getElementById('booking-form-card').style.display='none';
+  document.getElementById('booking-success').style.display='block';
+  conversations[newAppt.id]={name:fname+' '+lname,msgs:[{from:'patient',text:(isArabic?'مرحباً، لقد حجزت موعداً في ':'Hi, I booked an appointment on ')+formatDate(date)+' '+(isArabic?'الساعة ':'at ')+time,time:(isArabic?'الآن':'Now')},{from:'doctor',text:(isArabic?'تم تأكيد موعدك! نراك قريباً.':'Your appointment is confirmed! See you soon.'),time:(isArabic?'الآن':'Now')}]};
+}
+
+function resetBooking(){
+  ['b-fname','b-lname','b-phone','b-date','b-notes'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('b-doctor').value='';document.getElementById('b-time').value='';
+  document.getElementById('slot-section').style.display='none';
+  document.getElementById('slot-prompt').style.display='block';
+  document.getElementById('slot-prompt').textContent=isArabic?'👆 اختر طبيباً وتاريخاً لرؤية المواعيد المتاحة':'👆 Select a doctor and date to see available slots';
+  document.getElementById('booking-form-card').style.display='block';
+  document.getElementById('booking-success').style.display='none';
+}
+
+window.addEventListener('DOMContentLoaded',()=>{
+  document.getElementById('b-date').min=new Date().toISOString().split('T')[0];
+  populateDoctorDropdowns();
+});
+
+// ===== ADMIN =====
+function adminLogin(){
+  const u=document.getElementById('admin-user').value,p=document.getElementById('admin-pass').value;
+  if(u==='admin'&&p==='1234'){document.getElementById('admin-login-form').style.display='none';document.getElementById('admin-dashboard').style.display='block';renderAll();}
+  else document.getElementById('login-error').style.display='block';
+}
+function adminLogout(){document.getElementById('admin-login-form').style.display='block';document.getElementById('admin-dashboard').style.display='none';['admin-user','admin-pass'].forEach(id=>document.getElementById(id).value='');}
+function switchPanel(name){
+  document.querySelectorAll('.admin-panel').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.sidebar-item').forEach(x=>x.classList.remove('active'));
+  document.getElementById('panel-'+name).classList.add('active');
+  document.getElementById('si-'+name).classList.add('active');
+  if(name==='messages')renderMessages();
+  if(name==='prescriptions')renderPrescriptions();
+  if(name==='calendar')renderCalendar();
+  if(name==='doctors')renderDoctors();
+  if(name==='vacations')renderVacations();
+}
+function renderAll(){renderTable();renderStats();renderPatients();renderMessages();renderPrescriptions();renderDoctors();renderVacations();}
+
+function renderStats(){
+  const today=new Date().toISOString().split('T')[0];
+  const now=new Date(),we=new Date(now);we.setDate(now.getDate()+7);
+  document.getElementById('stat-today').textContent=appointments.filter(a=>a.date===today).length;
+  document.getElementById('stat-pending').textContent=appointments.filter(a=>a.status==='pending').length;
+  document.getElementById('stat-week').textContent=appointments.filter(a=>{const d=new Date(a.date);return d>=now&&d<=we;}).length;
+  document.getElementById('stat-total').textContent=appointments.length;
+}
+
+function statusLabel(s){
+  if(!isArabic)return s.charAt(0).toUpperCase()+s.slice(1);
+  return{confirmed:'مؤكد',pending:'قيد الانتظار',done:'منتهي'}[s]||s;
+}
+
+function renderTable(){
+  const tbody=document.getElementById('appointments-table');tbody.innerHTML='';
+  [...appointments].sort((a,b)=>new Date(a.date)-new Date(b.date)).forEach(a=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td><strong style="color:var(--white)">${a.fname} ${a.lname}</strong><br><span style="font-size:.73rem;color:var(--muted)">${a.phone}</span></td><td>${formatDate(a.date)}</td><td>${a.time}</td><td>${a.doctor}</td><td><span class="badge badge-${a.status}">${statusLabel(a.status)}</span></td><td><button class="action-btn" onclick="openEditModal(${a.id})">${isArabic?'تعديل':'Edit'}</button><button class="action-btn danger" onclick="deleteAppt(${a.id})">${isArabic?'حذف':'Delete'}</button></td>`;
+    tbody.appendChild(tr);
+  });
+}
+function renderPatients(){
+  const tbody=document.getElementById('patients-table');tbody.innerHTML='';
+  const seen=new Set(),unique=[];
+  appointments.forEach(a=>{if(!seen.has(a.fname+a.lname)){seen.add(a.fname+a.lname);unique.push(a);}});
+  unique.forEach(a=>{const tr=document.createElement('tr');tr.innerHTML=`<td><strong style="color:var(--white)">${a.fname} ${a.lname}</strong></td><td>${a.phone}</td><td>${formatDate(a.date)}</td><td>${a.doctor}</td>`;tbody.appendChild(tr);});
+}
+
+// ===== DOCTORS PANEL =====
+function renderDoctors(){
+  const grid=document.getElementById('doc-grid');grid.innerHTML='';
+  doctors.forEach((d,i)=>{
+    const card=document.createElement('div');card.className='doc-card';
+    card.innerHTML=`<h4>${d.name}</h4><p>${d.spec}</p>${doctors.length>1?`<button class="doc-remove" onclick="removeDoctor(${i})">${isArabic?'إزالة':'Remove'}</button>`:''}`;
+    grid.appendChild(card);
+  });
+  populateDoctorDropdowns();
+}
+function addDoctor(){
+  const name=document.getElementById('doc-name-inp').value.trim();
+  const spec=document.getElementById('doc-spec-inp').value.trim()||'General Dentist';
+  if(!name){alert(isArabic?'أدخل اسم الطبيب.':'Please enter the doctor\'s name.');return;}
+  doctors.push({name,spec});
+  document.getElementById('doc-name-inp').value='';document.getElementById('doc-spec-inp').value='';
+  renderDoctors();
+}
+function removeDoctor(i){
+  if(doctors.length<=1){alert(isArabic?'يجب أن يكون هناك طبيب واحد على الأقل.':'At least one doctor must remain.');return;}
+  if(!confirm(isArabic?`هل تريد إزالة ${doctors[i].name}؟`:`Remove ${doctors[i].name}?`))return;
+  doctors.splice(i,1);renderDoctors();
+}
+
+// ===== VACATIONS PANEL =====
+function renderVacations(){
+  const list=document.getElementById('vac-list');list.innerHTML='';
+  if(!vacations.length){list.innerHTML=`<p style="color:var(--muted);font-size:.85rem">${isArabic?'لا توجد إجازات مسجلة.':'No days off recorded.'}</p>`;return;}
+  vacations.forEach(v=>{
+    const div=document.createElement('div');div.className='vac-item';
+    const range=v.from===v.to?formatDate(v.from):`${formatDate(v.from)} – ${formatDate(v.to)}`;
+    div.innerHTML=`<div class="vac-item-info"><h4>${v.reason||'Day Off'}</h4><p>${range}${v.doctor?' · '+v.doctor:' · '+(isArabic?'جميع الأطباء':'All Doctors')}</p></div><button class="action-btn danger" onclick="removeVacation(${v.id})">${isArabic?'حذف':'Remove'}</button>`;
+    list.appendChild(div);
+  });
+  // Update vac-doc select
+  const vSel=document.getElementById('vac-doc');
+  if(vSel){vSel.innerHTML=`<option value="">${isArabic?'جميع الأطباء':'All Doctors'}</option>`;doctors.forEach(d=>{const o=document.createElement('option');o.value=d.name;o.textContent=d.name;vSel.appendChild(o);});}
+}
+function addVacation(){
+  const from=document.getElementById('vac-from').value,to=document.getElementById('vac-to').value||from;
+  const doctor=document.getElementById('vac-doc').value,reason=document.getElementById('vac-reason').value.trim();
+  if(!from){alert(isArabic?'الرجاء اختيار التاريخ.':'Please select a date.');return;}
+  vacations.push({id:vacNextId++,from,to,doctor,reason:reason||'Day Off'});
+  document.getElementById('vac-from').value='';document.getElementById('vac-to').value='';
+  document.getElementById('vac-reason').value='';document.getElementById('vac-doc').value='';
+  renderVacations();
+}
+function removeVacation(id){
+  vacations=vacations.filter(v=>v.id!==id);renderVacations();
+}
+
+// ===== CALENDAR VIEW =====
+function switchCalView(v){
+  calView=v;
+  document.querySelectorAll('.view-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('vt-'+v).classList.add('active');
+  renderCalendar();
+}
+function calNav(dir){
+  if(calView==='day'){calDate.setDate(calDate.getDate()+dir);}
+  else{calDate.setDate(calDate.getDate()+(dir*7));}
+  renderCalendar();
+}
+function calGoToday(){calDate=new Date();renderCalendar();}
+
+const DAYS_EN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const DAYS_AR=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const MONTHS_EN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MONTHS_AR=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+
+function fmtShort(d){const dt=new Date(d+'T12:00:00');return `${dt.getDate()} ${isArabic?MONTHS_AR[dt.getMonth()]:MONTHS_EN[dt.getMonth()]}`;}
+
+function renderCalendar(){
+  const body=document.getElementById('cal-body');
+  const todayStr=new Date().toISOString().split('T')[0];
+  if(calView==='day'){
+    const ds=calDate.toISOString().split('T')[0];
+    const dow=calDate.getDay();
+    document.getElementById('cal-label').textContent=`${isArabic?DAYS_AR[dow]:DAYS_EN[dow]}, ${fmtShort(ds)}`;
+    const dayAppts=appointments.filter(a=>a.date===ds);
+    const vac=vacations.find(v=>{const f=new Date(v.from+'T00:00:00'),t=new Date(v.to+'T23:59:59'),d=new Date(ds+'T12:00:00');return d>=f&&d<=t;});
+    let html=`<div class="day-col">`;
+    html+=`<div class="day-col-header ${ds===todayStr?'today-header':''}"><div class="dc-date">${fmtShort(ds)}</div><div class="dc-day">${isArabic?DAYS_AR[dow]:DAYS_EN[dow]}${ds===todayStr?' — '+(isArabic?'اليوم':'Today'):''}</div></div>`;
+    if(dow===5||dow===6){html+=`<div style="padding:1rem;color:var(--muted);font-size:.83rem">🚫 ${isArabic?'مغلق (جمعة/سبت)':'Closed (Fri/Sat)'}</div>`;}
+    else if(vac){html+=`<div style="padding:1rem"><span class="vacation-badge">🏖️ ${vac.reason}${vac.doctor?' — '+vac.doctor:''}</span></div>`;}
+    else{
+      ALL_SLOTS.forEach(slot=>{
+        const appt=dayAppts.find(a=>a.time===slot);
+        html+=`<div class="day-slot-row"><span class="day-slot-time">${slot}</span>`;
+        if(appt)html+=`<span class="day-slot-appt">👤 ${appt.fname} ${appt.lname} · ${appt.doctor}</span>`;
+        else html+=`<span class="day-slot-empty">${isArabic?'متاح':'Available'}</span>`;
+        html+=`</div>`;
+      });
+    }
+    html+=`</div>`;
+    body.innerHTML=html;
+  } else {
+    // Week view: find Sunday of the week
+    const start=new Date(calDate);
+    start.setDate(calDate.getDate()-calDate.getDay());
+    const end=new Date(start);end.setDate(start.getDate()+6);
+    document.getElementById('cal-label').textContent=`${fmtShort(start.toISOString().split('T')[0])} – ${fmtShort(end.toISOString().split('T')[0])}`;
+    let html=`<div class="week-grid">`;
+    for(let i=0;i<5;i++){// Sun-Thu only
+      const d=new Date(start);d.setDate(start.getDate()+i);
+      const ds=d.toISOString().split('T')[0];
+      const dow=d.getDay();
+      const dayAppts=appointments.filter(a=>a.date===ds);
+      const vac=vacations.find(v=>{const f=new Date(v.from+'T00:00:00'),t=new Date(v.to+'T23:59:59'),cd=new Date(ds+'T12:00:00');return cd>=f&&cd<=t;});
+      html+=`<div class="day-col">`;
+      html+=`<div class="day-col-header ${ds===todayStr?'today-header':''}"><div class="dc-date">${fmtShort(ds)}</div><div class="dc-day">${isArabic?DAYS_AR[dow]:DAYS_EN[dow]}${ds===todayStr?' ✦':''}</div></div>`;
+      if(vac){html+=`<div style="padding:.6rem .9rem"><span class="vacation-badge" style="font-size:.72rem">🏖️ ${vac.reason}</span></div>`;}
+      else if(!dayAppts.length){html+=`<div style="padding:.7rem 1rem;color:var(--muted);font-size:.78rem">${isArabic?'لا مواعيد':'No appointments'}</div>`;}
+      else{
+        dayAppts.forEach(a=>{html+=`<div style="padding:.45rem .9rem;border-bottom:1px solid rgba(255,255,255,.04)"><div class="day-slot-appt" style="margin:0">${a.time} · ${a.fname} ${a.lname}</div><div style="font-size:.7rem;color:var(--muted);margin-top:2px">${a.doctor}</div></div>`;});
+      }
+      html+=`</div>`;
+    }
+    html+=`</div>`;
+    body.innerHTML=html;
+  }
+}
+
+// ===== MESSAGES =====
+function renderMessages(){
+  const list=document.getElementById('msg-list');list.innerHTML='';
+  Object.entries(conversations).forEach(([id,conv])=>{
+    const last=conv.msgs[conv.msgs.length-1];
+    const div=document.createElement('div');
+    div.className='msg-item'+(parseInt(id)===activeChatId?' active':'');
+    div.innerHTML=`<div style="display:flex;justify-content:space-between"><span class="msg-item-name">${conv.name}</span><span class="msg-item-time">${last.time}</span></div><div class="msg-item-preview">${last.text}</div>`;
+    div.onclick=()=>{activeChatId=parseInt(id);renderMessages();renderChat();};
+    list.appendChild(div);
+  });
+  renderChat();
+}
+function renderChat(){
+  const conv=conversations[activeChatId];if(!conv)return;
+  document.getElementById('chat-patient-name').textContent=conv.name;
+  const msgs=document.getElementById('chat-messages');msgs.innerHTML='';
+  conv.msgs.forEach(m=>{const div=document.createElement('div');div.className='chat-bubble '+(m.from==='doctor'?'sent':'recv');div.innerHTML=`${m.text}<div class="chat-bubble-time">${m.time}</div>`;msgs.appendChild(div);});
+  msgs.scrollTop=msgs.scrollHeight;
+}
+function sendMessage(){
+  const input=document.getElementById('chat-input'),text=input.value.trim();
+  if(!text||!conversations[activeChatId])return;
+  const now=new Date(),time=now.getHours().toString().padStart(2,'0')+':'+now.getMinutes().toString().padStart(2,'0');
+  conversations[activeChatId].msgs.push({from:'doctor',text,time});input.value='';renderMessages();
+}
+
+// ===== PRESCRIPTIONS =====
+function renderPrescriptions(){
+  const sel=document.getElementById('rx-patient'),seen=new Set();
+  appointments.forEach(a=>{const n=a.fname+' '+a.lname;if(!seen.has(n))seen.add(n);});
+  sel.innerHTML=`<option value="">${isArabic?'اختر مريضاً':'Select patient'}</option>`;
+  [...seen].forEach(n=>{const o=document.createElement('option');o.textContent=n;sel.appendChild(o);});
+  const list=document.getElementById('rx-list');list.innerHTML='';
+  if(!prescriptions.length){list.innerHTML=`<p style="color:var(--muted);font-size:.83rem">${isArabic?'لا توجد وصفات بعد.':'No prescriptions yet.'}</p>`;return;}
+  prescriptions.forEach(rx=>{const div=document.createElement('div');div.className='rx-item';div.innerHTML=`<div class="rx-item-info"><h4>${rx.med}</h4><p>${rx.patient} · ${rx.dosage} · ${rx.dur}</p>${rx.notes?`<p style="font-style:italic">${rx.notes}</p>`:''}</div><div style="text-align:right"><div style="font-size:.73rem;color:var(--muted)">${rx.date}</div>${rx.file?`<div style="font-size:.73rem;color:var(--gold);margin-top:3px">📎 ${rx.file}</div>`:''}</div>`;list.appendChild(div);});
+}
+function fileChosen(input){if(input.files[0]){const n=document.getElementById('rx-file-name');n.textContent='📎 '+input.files[0].name;n.style.display='block';}}
+function addPrescription(){
+  const patient=document.getElementById('rx-patient').value,med=document.getElementById('rx-med').value,dosage=document.getElementById('rx-dosage').value,dur=document.getElementById('rx-dur').value;
+  if(!patient||!med||!dosage||!dur){alert(isArabic?'يرجى ملء جميع الحقول.':'Please fill all required fields.');return;}
+  const file=document.getElementById('rx-file').files[0];
+  prescriptions.unshift({id:rxNextId++,patient,med,dosage,dur,notes:document.getElementById('rx-notes').value,date:new Date().toISOString().split('T')[0],file:file?file.name:null});
+  ['rx-med','rx-dosage','rx-dur','rx-notes'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('rx-file').value='';document.getElementById('rx-file-name').style.display='none';
+  renderPrescriptions();
+}
+
+// ===== MODAL =====
+function openEditModal(id){
+  isAddMode=false;const a=appointments.find(x=>x.id===id);
+  document.getElementById('modal-title').textContent=isArabic?TL.ar['modal-title-edit']:TL.en['modal-title-edit'];
+  document.getElementById('modal-id').value=id;
+  document.getElementById('m-fname').value=a.fname;document.getElementById('m-lname').value=a.lname;
+  document.getElementById('m-date').value=a.date;document.getElementById('m-time').value=a.time;
+  document.getElementById('m-status').value=a.status;
+  populateDoctorDropdowns();
+  document.getElementById('m-doctor').value=a.doctor;
+  document.getElementById('edit-modal').classList.add('show');
+}
+function openAddModal(){
+  isAddMode=true;
+  document.getElementById('modal-title').textContent=isArabic?TL.ar['modal-title-add']:TL.en['modal-title-add'];
+  document.getElementById('modal-id').value='';
+  ['m-fname','m-lname','m-date'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('m-status').value='confirmed';
+  populateDoctorDropdowns();
+  document.getElementById('edit-modal').classList.add('show');
+}
+function closeModal(){document.getElementById('edit-modal').classList.remove('show');}
+function saveAppointment(){
+  if(isAddMode){
+    const fname=document.getElementById('m-fname').value,lname=document.getElementById('m-lname').value,date=document.getElementById('m-date').value;
+    if(!fname||!lname||!date){alert(isArabic?'يرجى ملء الحقول المطلوبة.':'Please fill required fields.');return;}
+    appointments.push({id:nextId++,fname,lname,phone:'—',date,time:document.getElementById('m-time').value,doctor:document.getElementById('m-doctor').value,status:document.getElementById('m-status').value,notes:''});
+  }else{
+    const id=parseInt(document.getElementById('modal-id').value),a=appointments.find(x=>x.id===id);
+    a.fname=document.getElementById('m-fname').value;a.lname=document.getElementById('m-lname').value;
+    a.date=document.getElementById('m-date').value;a.time=document.getElementById('m-time').value;
+    a.status=document.getElementById('m-status').value;a.doctor=document.getElementById('m-doctor').value;
+  }
+  closeModal();renderAll();if(document.getElementById('panel-calendar').classList.contains('active'))renderCalendar();
+}
+function deleteAppt(id){
+  if(!confirm(isArabic?'هل تريد حذف هذا الموعد؟':'Delete this appointment?'))return;
+  appointments=appointments.filter(x=>x.id!==id);renderAll();
+}
+function formatDate(d){
+  if(!d)return'—';const[y,m,day]=d.split('-');
+  return isArabic?`${parseInt(day)} ${MONTHS_AR[parseInt(m)-1]} ${y}`:`${parseInt(day)} ${MONTHS_EN[parseInt(m)-1]} ${y}`;
+}
+document.getElementById('edit-modal').addEventListener('click',function(e){if(e.target===this)closeModal();});
+</script>
+</body>
+</html>
